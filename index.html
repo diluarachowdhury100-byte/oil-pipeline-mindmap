@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>《输油管道设计与管理》手机思维导图（第1—7.2章）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-bg: #eff6ff;
+    --calc: #dc2626;
+    --calc-bg: #fee2e2;
+    --study: #d97706;
+    --study-bg: #fffbeb;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263245;
+      --primary: #60a5fa;
+      --primary-bg: rgba(59, 130, 246, 0.16);
+      --calc: #f87171;
+      --calc-bg: rgba(239, 68, 68, 0.18);
+      --study: #fbbf24;
+      --study-bg: rgba(245, 158, 11, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 12px 44px 12px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 16px 16px 14px 16px;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .hero-sub {
+    margin-top: 5px;
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 10px 0 6px 0;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .search-box {
+    flex: 1;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-box:focus {
+    border-color: var(--primary);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .btn.study-on {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+  }
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 0 4px 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    font-weight: 700;
+  }
+  .study-banner {
+    display: none;
+    margin: 6px 0 10px 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--study-bg);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    font-size: 13px;
+    color: var(--text);
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .study-masked .study-banner { display: flex; }
+  .mini-btn {
+    border: 1px solid rgba(217, 119, 6, 0.45);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chapter-head {
+    margin: 8px 0 12px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .chapter-head-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .chapter-head-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .trunk {
+    position: relative;
+    padding-left: 14px;
+    border-left: 2.5px solid var(--border);
+    margin-left: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .branch { position: relative; }
+  .branch::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 20px;
+    width: 14px;
+    height: 2.5px;
+    background: var(--b-col, #1d4ed8);
+  }
+  .sec-btn {
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--b-col, #1d4ed8);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 11px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .sec-title { font-size: 15px; font-weight: 700; }
+  .sec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chev { font-size: 12px; color: var(--muted); transition: transform 0.15s; flex-shrink: 0; }
+  .branch.collapsed .chev { transform: rotate(-90deg); }
+  .branch.collapsed .leaves { display: none; }
+  .leaves {
+    margin-top: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 2px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .leaf {
+    position: relative;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .leaf::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 18px;
+    width: 12px;
+    height: 1.5px;
+    background: var(--border);
+  }
+  .leaf-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .leaf-title { font-size: 14.5px; font-weight: 700; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .tag-hot { background: var(--primary-bg); color: var(--primary); }
+  .tag-calc { background: var(--calc-bg); color: var(--calc); }
+  .formula {
+    display: block;
+    margin: 5px 0 6px 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    color: var(--primary);
+  }
+  .desc { font-size: 14px; color: var(--muted); }
+  .study-masked .leaf { cursor: pointer; }
+  .study-masked .desc,
+  .study-masked .formula {
+    filter: blur(6px);
+    user-select: none;
+    transition: filter 0.18s;
+  }
+  .study-masked .leaf.revealed {
+    border-color: var(--ok);
+  }
+  .study-masked .leaf.revealed .desc,
+  .study-masked .leaf.revealed .formula {
+    filter: none;
+  }
+  .empty {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="page" id="app">
+  <div class="hero">
+    <div class="hero-badge">油气储运期末速背 · 第1章—第7章第2节</div>
+    <h1>《输油管道设计与管理》思维导图</h1>
+    <div class="hero-sub">杨筱蘅主编（中国石油大学出版社）｜严格不超纲，支持免登录微信直开</div>
+  </div>
+
+  <div class="sticky-nav">
+    <div class="search-row">
+      <input id="searchInput" class="search-box" type="search" placeholder="搜考点/公式（如：翻越点、苏霍夫、奥斯汀、越站…）" />
+    </div>
+    <div class="toolbar">
+      <button id="fAll" class="btn active" type="button">全部</button>
+      <button id="fHot" class="btn" type="button">高频必考 ★</button>
+      <button id="fCalc" class="btn" type="button">计算公式</button>
+      <button id="btnStudy" class="btn" type="button">背诵遮罩：关</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="study-banner">
+    <span><strong>背诵自测中</strong>：看标题默背，点卡片揭晓答案</span>
+    <span>
+      <button id="btnRevealAll" class="mini-btn" type="button">全部揭晓</button>
+      <button id="btnHideAll" class="mini-btn" type="button">全部遮盖</button>
+    </span>
+  </div>
+
+  <div id="content"></div>
+  <div class="footer">第 1 章 — 第 7 章第 2 节全考点覆盖（不含 7.3—7.5 及第 8—10 章）· 可直接收藏或转发给同学复习</div>
+</div>
+
+<script>
+const COLORS = ['#1d4ed8', '#0f766e', '#b45309', '#6d28d9', '#be123c', '#0369a1', '#15803d'];
+const DATA = [
+  {
+    id: 'all', tab: '全书总览', title: '全书 7 章考纲全景（第1章—第7章第2节）', meta: '先抓第2/3章计算，再打通第4/5/6章大问答，最后拿下第7.1—7.2章送分点',
+    sections: [
+      { title: '第1章 概况与勘察设计', sub: '填空/简答基础', items: [
+        { t: '组成与输油方式', hot: true, d: '输油站+线路；旁接油罐（水力解耦、损耗大）vs 从泵到泵密闭输油（省罐节能、强耦合）。' },
+        { t: '设计阶段与输量折算', hot: true, d: '可行性研究 → 初步设计 → 施工图设计；年输量按 350 天折算再乘不均衡系数。' }
+      ]},
+      { title: '第2章 等温管道工艺计算', sub: '计算/大问答核心', items: [
+        { t: '泵站串并联与工作点', hot: true, calc: true, f: 'H_站 = n(a - bQ^(2-m))', d: '串联扬程相加；同管路并联总流量【小于】2 倍单泵流量；工作点为泵—管特性交点。' },
+        { t: '列宾宗公式与翻越点', hot: true, calc: true, f: 'hf = β·Q^(2-m)·ν^m·L / d^(5-m)', d: '层流(1, 4.15)、光滑区(0.25, 0.0246)；若 H_AB > H_AC 则高点B为翻越点，计算长度取 L_1。' },
+        { t: '调流与泄漏/堵塞工况', hot: true, d: '变频最节能(N∝n³)、节流最耗能；泄漏“上压降上流升”，堵塞“上压升全流降”。' }
+      ]},
+      { title: '第3章 热油及LPG工艺计算', sub: '计算/简答核心', items: [
+        { t: '苏霍夫温降与摩阻生热', hot: true, calc: true, f: 'T_x = (T_0+b) + [T_R-(T_0+b)]e^(-ax), b = gi/(ca)', d: '油温指数下降；摩阻生热项 b 减缓温降；未保温埋地管道以土壤热阻为主导。' },
+        { t: '热泵布站与LPG铁律', hot: true, d: '先布热站再配泵站、尽量合建；进站温 > 凝点+3~5℃；LPG 全线须单相纯液态(P > 饱和蒸气压+裕度)。' }
+      ]},
+      { title: '第4章 易凝高粘原油输送', sub: '大问答高频', items: [
+        { t: '流变特征与非牛顿模型', hot: true, d: '析蜡点 > 反常点 > 凝点(条件性)；屈服值与触变性；幂律/宾汉/赫谢尔-巴克莱；广义Re\'、白金汉方程。' },
+        { t: 'PPD降凝剂 / DRA / 稠油', hot: true, d: 'PPD共晶+吸附(怕低温过泵剪切与不彻底重复加热)；DRA仅紊流泵后注；稠油O/W乳化外相为水。' }
+      ]},
+      { title: '第5章 热油管道运行管理', sub: '大问答核心', items: [
+        { t: 'U形特性与低输量凝管', hot: true, d: '低流量区 dhf/dQ < 0 为不稳定区，引发“降量→温降→增粘→增阻”正反馈致凝管。' },
+        { t: '投产、结蜡与停输再启动', hot: true, calc: true, f: 'ΔP_min = 4τ_y·L / d', d: '热油顶水最安全防冷油头；蜡沉积主导机理=分子扩散；停输降温为非稳态三阶段。' }
+      ]},
+      { title: '第6章 顺序输送', sub: '计算/大问答核心', items: [
+        { t: '奥斯汀混油公式与减混', hot: true, calc: true, f: 'Re_j = 10000·e^(2.72√d)', d: '必须保 Re ≥ Re_j 平缓区(Re^-0.1)；跌入陡斜区(Re^-0.9)混油暴增；投隔离球、禁铺副管。' },
+        { t: '检测与切割处理', hot: true, d: '密度计/超声波检测；50%切割、尾段入纯罐核心入混油罐；就地掺混最经济，分馏回炼最彻底。' }
+      ]},
+      { title: '第7章 输油站（7.1—7.2）', sub: '填空/大问答重点', items: [
+        { t: '平立面布置与三种越站', hot: true, d: '明火炉位于油区全年最小频率风向下风侧；罐区高于泵房防汽蚀；全越站、压力越站、热力越站。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c1', tab: '第1章', title: '第一章 输油管道概况和勘察设计', meta: '1.1 — 1.3 节 · 题型侧重：填空、简答',
+    sections: [
+      { title: '1.1 输油管道概况', sub: '组成、分类与输油方式', items: [
+        { t: '系统两大组成', hot: true, d: '输油站（首站、中间站、末站）+ 管道线路（钢管、防腐保温层、穿跨越、阀室）。' },
+        { t: '旁接油罐输油方式', hot: true, d: '中间站设缓冲储罐，站间水力解耦、调峰能力强；但呼吸蒸发损耗大、压能浪费、罐区投资高。' },
+        { t: '从泵到泵（密闭输油）', hot: true, d: '上一站余压直接进下一站泵入口，省罐节能、无蒸发损耗；缺点是全线水力强耦合、调控与保护要求高。' },
+        { t: '管道运输特点', d: '运量大、连续密闭安全、能耗低、受气候影响小，但路由固定灵活性差、初期投资大。' }
+      ]},
+      { title: '1.2 勘察设计概述', sub: '选线原则与勘察步骤', items: [
+        { t: '线路选择原则', hot: true, d: '线路顺直最短；少穿跨越河流铁路；避开滑坡泥石流；依托交通电力通信公用设施；保护农田生态。' },
+        { t: '勘察三阶段', d: '踏勘（方案比选）→ 初测（初步设计依据）→ 定测（施工图放线定桩）。' }
+      ]},
+      { title: '1.3 设计阶段主要内容', sub: '三阶段与输量计算', items: [
+        { t: '三阶段任务', hot: true, d: '可行性研究（论证技术可行性与经济合理性）→ 初步设计（方案、管径站数与概算）→ 施工图设计（指导施工安装）。' },
+        { t: '设计输量折算', hot: true, f: 'Q_设 = (G_年 / 350) × K_不均衡', d: '年输量通常按年工作 350 天折算日输量，再乘以输量不均衡系数。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c2', tab: '第2章', title: '第二章 等温输油管道的工艺计算', meta: '2.1 — 2.5 节 · 必考计算与大问答核心',
+    sections: [
+      { title: '2.1 输油泵站的工作特性', sub: '离心泵曲线与串并联', items: [
+        { t: '泵站串联特性', hot: true, calc: true, f: 'H_站 = n(a - bQ^(2-m))', d: '串联时流量相同，扬程相加，适合高扬程长输管道。' },
+        { t: '泵站并联特性（易错点！）', hot: true, d: '同扬程下流量翻倍；但在同一管路上运行时，流量增大引起管路摩阻上升，实际总流量【小于】单泵流量的 2 倍。' }
+      ]},
+      { title: '2.2 输油管道的压能损失', sub: '列宾宗公式与四流态区', items: [
+        { t: '列宾宗沿程摩阻公式', hot: true, calc: true, f: 'hf = β·Q^(2-m)·ν^m·L / d^(5-m)', d: '务必先统一 SI 单位：Q 用 m³/s、ν 用 m²/s、d 和 L 用 m。' },
+        { t: '四流态分区与系数', hot: true, calc: true, d: '层流(Re≤2000: m=1, β=4.15) → 水力光滑区(m=0.25, β=0.0246) → 混合摩擦区(m=0.123) → 粗糙区(m=0, 仅与相对粗糙度 e/d 有关)。' },
+        { t: '局部摩阻损失', calc: true, d: '长输管道一般按沿程摩阻损失的 1%～2% 估算，即综合水力坡降 i = 1.02·i_f。' }
+      ]},
+      { title: '2.3 等温输油管道工艺计算', sub: '翻越点、大落差与布站', items: [
+        { t: '翻越点判别与计算长度', hot: true, calc: true, f: '若 H_AB > H_AC ⇒ B 为翻越点，L_计 = L_1', d: '高点 B 后地形落差大于该段满流摩阻+余压，下游出现不满流；泵站总扬程必须按起点至翻越点核算，否则供能不足。' },
+        { t: '翻越点与大落差对策', hot: true, d: '消不满流：下游设背压阀或缩径；防大落差静压超压：设减压站、加厚管壁/提钢级、停输关高位截断阀。' },
+        { t: '图解法布站', hot: true, d: '在管道纵断面图上画水力坡降线确定站址，能直观校核全线不超压、不汽化、不漏判翻越点。' }
+      ]},
+      { title: '2.4 技术经济比较', sub: '最优管径与站数比选', items: [
+        { t: '核心经济矛盾与方法', hot: true, d: '矛盾：大管径钢材投资高但省电 vs 小管径投资省但电耗高。静态法：年计算费用法、抵偿年限法；动态法：净现值(NPV)、内部收益率(IRR)。' }
+      ]},
+      { title: '2.5 运行工况分析与调节', sub: '工作点、调流与事故工况', items: [
+        { t: '泵—管联合工作点', hot: true, calc: true, f: 'N·H_s(Q) = (ΔZ + h_z - H_0) + S·Q^(2-m)', d: '联立方程求流量 Q；停运部分泵站（压力越站）时流量下降幅度小于停泵比例。' },
+        { t: '流量调节方式对比', hot: true, calc: true, d: '阀门节流（最耗能，ΔH_阀 白白耗散）、变频调速（最节能，Q∝n, H∝n², N∝n³）、变开泵台数、切叶轮、铺副管（顺序输送禁铺）。' },
+        { t: '泄漏 vs 堵塞口诀', hot: true, d: '泄漏：上压降、上流升、下压降流降（坡降线上陡下缓）；堵塞：上压升、下压降、全线流量同步降（堵点陡跌）。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c3', tab: '第3章', title: '第三章 加热输送及LPG管道工艺计算', meta: '3.1 — 3.5 节 · 必考温降计算',
+    sections: [
+      { title: '3.1 热油管道的温降计算', sub: '苏霍夫公式与总传热系数', items: [
+        { t: '苏霍夫温降公式（基本式）', hot: true, calc: true, f: 'T_x = T_0 + (T_R - T_0)e^(-ax),  a = KπD/(Gc)', d: '稳态传热假设下油温沿程呈指数规律下降。' },
+        { t: '计入摩阻生热修正', hot: true, calc: true, f: 'T_x = (T_0+b) + [T_R-(T_0+b)]e^(-ax),  b = gi/(ca)', d: '流动摩阻机械能转化为热能，参数 b 减缓沿线油温下降（注意 a 必须用 m⁻¹ 单位）。' },
+        { t: '积分平均油温公式', calc: true, f: 'T_m = T_0 + (T_R - T_Z) / (aL)', d: '工程近似亦常用 T_m ≈ 1/3·T_R + 2/3·T_Z，用于查取代表油温下的物性。' },
+        { t: '总传热系数 K 与热阻', hot: true, d: '由管内放热、管壁、防腐保温层及土壤热阻组成；未保温埋地管道中【土壤热阻】占绝对主导。' }
+      ]},
+      { title: '3.2 热油管道的摩阻计算', sub: '水力热力强耦合', items: [
+        { t: '耦合机理与计算法', hot: true, d: '温降→粘度剧增→摩阻增大；反之流量和摩阻生热反作用于温降。常用分段计算法（精度高）与平均油温当量粘度法。' }
+      ]},
+      { title: '3.3 确定和布置加热站、泵站', sub: '温限与最大站距', items: [
+        { t: '进出站温度边界', hot: true, d: '最高出站温度受防腐层耐温和防汽化限制；最低进站温度须高于凝点 3～5℃ 以上。' },
+        { t: '最大允许加热站间距', hot: true, calc: true, f: 'L_max = (1/a)·ln[(T_R - T_0) / (T_Zmin - T_0)]', d: '全线最少加热站数向上取整；工程宜先布热站再配泵站、尽量热泵合建。' }
+      ]},
+      { title: '3.4 热油管道优化设计特点', sub: '以热代电综合寻优', items: [
+        { t: '多变量与能耗权衡', hot: true, d: '提高油温增燃料费但降粘省电耗，需统筹基建投资、电费、燃料费并满足低输量与停输安全边界。' }
+      ]},
+      { title: '3.5 液化石油气（LPG）管道', sub: '单相液态与热力学特性', items: [
+        { t: '单相纯液态压力红线', hot: true, d: 'LPG 饱和蒸气压高、粘度低、压缩性大、气相密度大于空气；全线各点（尤高点与泵入口）压力必须高于饱和蒸气压+安全裕度防汽化两相流。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c4', tab: '第4章', title: '第四章 易凝高粘原油输送工艺', meta: '4.1 — 4.5 节 · 流变与降凝大问答重点',
+    sections: [
+      { title: '4.1 易凝高粘原油流动特性', sub: '三温度、屈服值与触变性', items: [
+        { t: '三大特征温度', hot: true, d: '析蜡点（开始析蜡）> 反常点（粘度剧增、转非牛顿流体）> 凝点（受冷速与测试条件影响的条件性指标）。' },
+        { t: '屈服值与触变性', hot: true, d: '屈服值 τ_y 决定停输再启动压差；触变性指恒温受剪切变稀（利于运行）、静置结构恢复变稠（恶化再启动）。' },
+        { t: '热历史与剪切历史', hot: true, d: '低温流变性强烈依赖最高加热温度、冷却速率及低温段过泵剪切经历。' }
+      ]},
+      { title: '4.2 非牛顿流体管流与摩阻', sub: '本构模型与广义雷诺数', items: [
+        { t: '三大典型流变方程', hot: true, f: 'τ = τ_y + K·γ̇^n', d: 'τ_y=0 为幂律（n<1假塑性，n>1胀塑性）；n=1 为宾汉流体；全式为赫谢尔-巴克莱流体。' },
+        { t: '摩阻计算经典方法', hot: true, d: '幂律流体用梅茨纳—里德广义雷诺数 Re\'；宾汉流体圆管层流（带中心刚性流核）用白金汉方程。' }
+      ]},
+      { title: '4.3 降凝剂（PPD）改性输送', sub: '大问答超高频考点', items: [
+        { t: '共晶 + 吸附双重机理', hot: true, d: '非极性长链烷基与蜡共晶、极性基团表面吸附形成空间位阻，改变蜡晶形态并抑制三维网状结构。' },
+        { t: '五大工艺影响因素', hot: true, d: '①最佳加剂温（确保彻底溶蜡）；②适宜冷速；③析蜡温区过泵剪切恶化（应高于析蜡点过泵/先炉后泵）；④低温不彻底重复加热劣化；⑤静置时效。' }
+      ]},
+      { title: '4.4 含蜡原油其他工艺', sub: '热处理与减阻剂 DRA', items: [
+        { t: '热处理与减阻剂 DRA', hot: true, d: '热处理靠天然胶质共晶改性；减阻剂(DRA)是 ppm 级高分子抑制紊流猝发，【仅紊流有效】且过泵剪切永久降解，必须在【泵后】注入。' }
+      ]},
+      { title: '4.5 稠油降粘减阻工艺', sub: '五大工艺路线', items: [
+        { t: 'O/W乳化与其余路线', hot: true, d: '加热、掺稀油、水包油(O/W)乳化降粘（外相水、内相稠油，管壁水润滑降粘>90%）、核心水环流、热裂化改质降粘。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c5', tab: '第5章', title: '第五章 热油管道的运行管理', meta: '5.1 — 5.4 节 · 运行安全与瞬态风险',
+    sections: [
+      { title: '5.1 热油管道的运行特性', sub: '驼峰/极小值与低输量', items: [
+        { t: 'U形压降—流量曲线', hot: true, d: '低流量停留久→温降剧烈→增粘效应超过降速效应，摩阻随流量减小反而升高，出现极小值点。' },
+        { t: '不稳定区与低输量对策', hot: true, d: 'dhf/dQ < 0 为不稳定区，微扰动触发恶性正反馈致凝管。对策：提油温启热站、变频/切泵、加降凝剂、大排量间歇输送或正反输。' }
+      ]},
+      { title: '5.2 热油管道的投产', sub: '预热与冷油头风险', items: [
+        { t: '水预热—热油顶水', hot: true, d: '四种方式：冷管直接投油、热油顶水（我国最常用最安全）、热油预热、热风预热；核心是提前建立土壤温度场防前沿“冷油头”初凝。' }
+      ]},
+      { title: '5.3 蜡沉积及清管', sub: '机理、危害与周期', items: [
+        { t: '分子扩散与清管周期', hot: true, d: '四大机理：分子扩散（主导，由温度/浓度梯度驱动）、剪切弥散、布朗扩散、重力沉降。清管周期以“清管费+附加电耗之和最小”且防卡球确定。' }
+      ]},
+      { title: '5.4 停输再启动', sub: '非稳态降温与安全启输', items: [
+        { t: '非稳态降温三阶段', hot: true, d: '不可套用稳态苏霍夫式！经纯液自然对流 → 近壁析蜡潜热胶凝环 → 整管纯导热三阶段。' },
+        { t: '最大停输时间与启动压差', hot: true, calc: true, f: 'ΔP_min = 4τ_y·L / d', d: '安全停输时间受初始热场、管径保温、屈服值增长及泵最大压力影响；解堵措施：分级憋压裂解、正反输缩L、提温热洗、轻油顶替置换。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c6', tab: '第6章', title: '第六章 顺序输送', meta: '6.1 — 6.4 节 · 必考混油计算',
+    sections: [
+      { title: '6.1 顺序输送工艺特点', sub: '次序与循环周期', items: [
+        { t: '次序编排与最优批量', hot: true, d: '物性相近相邻、对称循环（汽→煤→柴→煤→汽）；循环周期需权衡混油损失与油库储罐投资费用。' }
+      ]},
+      { title: '6.2 顺序输送管道的混油', sub: '机理、奥斯汀公式与减混', items: [
+        { t: '沿程混油机理', hot: true, d: '轴向流速分布不均（对流楔入）与径向紊流扩散共同作用；高 Re 下强径向脉动反抑制轴向混油拉长。' },
+        { t: '奥斯汀—柏尔弗莱公式', hot: true, calc: true, f: 'Re_j=10000·e^(2.72√d)｜平缓区(Re≥Re_j): 11.75√(dL)·Re^-0.1｜陡斜区: 18384√(dL)·Re^-0.9·e^(2.18√d)', d: 'd、L、C 均用 m！V_mix = (πd²/4)·C。运行必须保 Re ≥ Re_j 避免落入陡斜区混油暴增。' },
+        { t: '五大减混工程措施', hot: true, d: '维持高 Re、投放机械隔离球、严禁铺设副管并减少站内死盲管、合理增大单批输量、避免在陡坡段计划外停输。' }
+      ]},
+      { title: '6.3 混油界面检测与处理', sub: '仪表、切割与掺混', items: [
+        { t: '检测仪表与切割处理', hot: true, d: '常用振动管密度计、超声波声速仪；性质相近按 50% 直切纯罐，汽柴差异大将尾段入纯罐、核心入混油罐；就地掺混最经济，分馏回炼最彻底。' }
+      ]},
+      { title: '6.4 运行控制与优化简介', sub: '批次跟踪与调度', items: [
+        { t: '水力批次跟踪与优化', d: '实时水力模型预报混油到达时刻指导下载切罐；统筹批次计划、分输与分时电价节能泵机调度。' }
+      ]}
+    ]
+  },
+  {
+    id: 'c7', tab: '第7章(7.1-7.2)', title: '第七章 输油站（限 7.1—7.2 节）', meta: '严格不超纲（不含 7.3—7.5 节）',
+    sections: [
+      { title: '7.1 输油站的平立面布置', sub: '分区、风向与防汽蚀', items: [
+        { t: '四大分区与风向铁律', hot: true, d: '生产工艺区、储罐区、辅助生产区、行政办公区；明火加热炉区及办公区宜位于罐区/泵房全年最小频率风向的【下风侧】，严守防火间距。' },
+        { t: '立面（竖向）布置要点', hot: true, d: '利用地形使储罐区标高略高于泵房以增大泵【吸入压头】（防汽蚀）；保证场地雨水顺排与土石方平衡；设环形消防车道。' }
+      ]},
+      { title: '7.2 输油站的工艺流程', sub: '三类站与三种越站', items: [
+        { t: '首/中/末站基本流程', hot: true, d: '首站（接油/计量/缓冲罐/给油泵/主泵/加热炉/外输）；中间热泵站（密闭补压补热+泄压罐）；末站（接油/计量/储罐/分输切混油）。' },
+        { t: '三种越站方式辨析', hot: true, d: '①全越站：既不进泵也不进炉（抢修/通球/停运）；②压力越站：停泵越泵（须校核上站防超压、下站防抽空）；③热力越站：停炉越炉（夏高温或加剂省燃料）。' },
+        { t: '辅助与安全保护流程', hot: true, d: '正反输流程、站内倒罐循环流程、清管器收发球流程、进出站紧急截断阀与超压泄压罐流程。' }
+      ]}
+    ]
+  }
+];
+
+let active = 'all', filterMode = 'all', studyMode = false, query = '';
+const collapsed = new Set();
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = '';
+  DATA.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab' + (c.id === active ? ' active' : '');
+    b.textContent = c.tab;
+    b.onclick = () => {
+      active = c.id;
+      collapsed.clear();
+      renderTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    el.appendChild(b);
+  });
+}
+
+function matchItem(it) {
+  if (filterMode === 'hot' && !(it.hot || it.calc)) return false;
+  if (filterMode === 'calc' && !it.calc) return false;
+  if (query) {
+    const hay = (it.t + ' ' + (it.f || '') + ' ' + it.d).toLowerCase();
+    if (!hay.includes(query)) return false;
+  }
+  return true;
+}
+
+function renderContent() {
+  const rootEl = document.getElementById('content');
+  rootEl.innerHTML = '';
+
+  const targets = query ? DATA.slice(1) : [DATA.find(c => c.id === active)];
+  let totalShown = 0;
+
+  targets.forEach(ch => {
+    const matchedSecs = [];
+    ch.sections.forEach((sec, idx) => {
+      const items = sec.items.filter(matchItem);
+      if (items.length) matchedSecs.push({ sec, idx, items });
+    });
+    if (!matchedSecs.length) return;
+    totalShown += matchedSecs.length;
+
+    const head = document.createElement('div');
+    head.className = 'chapter-head';
+    head.innerHTML = `<div class="chapter-head-title">${ch.title}</div><div class="chapter-head-meta">${ch.meta}</div>`;
+    rootEl.appendChild(head);
+
+    const trunk = document.createElement('div');
+    trunk.className = 'trunk';
+    matchedSecs.forEach(({ sec, idx, items }) => {
+      const key = ch.id + '-' + idx;
+      const br = document.createElement('div');
+      br.className = 'branch' + (!query && collapsed.has(key) ? ' collapsed' : '');
+      br.style.setProperty('--b-col', COLORS[idx % COLORS.length]);
+
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'sec-btn';
+      sb.innerHTML = `<div><div class="sec-title">${sec.title}</div><div class="sec-sub">${sec.sub} · ${items.length} 条</div></div><span class="chev">▼</span>`;
+      sb.onclick = () => {
+        if (collapsed.has(key)) collapsed.delete(key); else collapsed.add(key);
+        br.classList.toggle('collapsed');
+      };
+
+      const leaves = document.createElement('div');
+      leaves.className = 'leaves';
+      items.forEach(it => {
+        const lf = document.createElement('div');
+        lf.className = 'leaf';
+        let tags = '';
+        if (it.calc) tags += '<span class="tag tag-calc">计算</span>';
+        if (it.hot) tags += '<span class="tag tag-hot">必考</span>';
+        const fHtml = it.f ? `<code class="formula">${it.f}</code>` : '';
+        lf.innerHTML = `<div class="leaf-top">${tags}<span class="leaf-title">${it.t}</span></div>${fHtml}<div class="desc">${it.d}</div>`;
+        lf.onclick = () => { if (studyMode) lf.classList.toggle('revealed'); };
+        leaves.appendChild(lf);
+      });
+
+      br.appendChild(sb);
+      br.appendChild(leaves);
+      trunk.appendChild(br);
+    });
+    rootEl.appendChild(trunk);
+  });
+
+  if (!totalShown) {
+    rootEl.innerHTML = '<div class="empty">没有匹配到相关考点，请尝试清空搜索词或切换「全部」。</div>';
+  }
+}
+
+function setFilter(m, id) {
+  filterMode = m;
+  ['fAll', 'fHot', 'fCalc'].forEach(k => document.getElementById(k).classList.toggle('active', k === id));
+  renderContent();
+}
+document.getElementById('fAll').onclick = () => setFilter('all', 'fAll');
+document.getElementById('fHot').onclick = () => setFilter('hot', 'fHot');
+document.getElementById('fCalc').onclick = () => setFilter('calc', 'fCalc');
+document.getElementById('searchInput').oninput = e => {
+  query = e.target.value.trim().toLowerCase();
+  renderContent();
+};
+document.getElementById('btnStudy').onclick = () => {
+  studyMode = !studyMode;
+  const b = document.getElementById('btnStudy');
+  b.textContent = studyMode ? '背诵遮罩：开' : '背诵遮罩：关';
+  b.classList.toggle('study-on', studyMode);
+  document.getElementById('app').classList.toggle('study-masked', studyMode);
+  document.querySelectorAll('.leaf.revealed').forEach(x => x.classList.remove('revealed'));
+};
+document.getElementById('btnRevealAll').onclick = () => {
+  document.querySelectorAll('.leaf').forEach(x => x.classList.add('revealed'));
+};
+document.getElementById('btnHideAll').onclick = () => {
+  document.querySelectorAll('.leaf').forEach(x => x.classList.remove('revealed'));
+};
+
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
