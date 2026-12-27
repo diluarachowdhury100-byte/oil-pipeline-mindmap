@@ -20,7 +20,6 @@
     --study: #d97706;
     --study-bg: #fffbeb;
     --ok: #15803d;
-    --ok-bg: #dcfce7;
     --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -38,7 +37,6 @@
       --study: #fbbf24;
       --study-bg: rgba(245, 158, 11, 0.16);
       --ok: #4ade80;
-      --ok-bg: rgba(34, 197, 94, 0.18);
       --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
   }
@@ -50,7 +48,7 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-tap-highlight-color: transparent;
   }
   .page {
@@ -108,9 +106,7 @@
     font-size: 14px;
     outline: none;
   }
-  .search-box:focus {
-    border-color: var(--primary);
-  }
+  .search-box:focus { border-color: var(--primary); }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -200,15 +196,8 @@
     border-left: 5px solid var(--primary);
     box-shadow: var(--shadow);
   }
-  .chapter-head-title {
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .chapter-head-meta {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .chapter-head-title { font-size: 16px; font-weight: 700; }
+  .chapter-head-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .trunk {
     position: relative;
     padding-left: 14px;
@@ -293,33 +282,113 @@
   }
   .tag-hot { background: var(--primary-bg); color: var(--primary); }
   .tag-calc { background: var(--calc-bg); color: var(--calc); }
-  .formula {
-    display: block;
-    margin: 5px 0 6px 0;
-    padding: 7px 10px;
-    border-radius: 8px;
+
+  /* Textbook-grade mathematical typography (100% offline, zero CDN) */
+  .formula-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0 8px 0;
+    padding: 9px 11px;
+    border-radius: 9px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
+    border-left: 3px solid var(--primary);
     overflow-x: auto;
-    color: var(--primary);
   }
+  .eq-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.5;
+  }
+  .eq-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .m {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .desc .m-in {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .m i, .m-in i { font-style: italic; }
+  .m sub, .m sup, .m-in sub, .m-in sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  .m sup, .m-in sup { top: -0.45em; }
+  .m sub, .m-in sub { bottom: -0.25em; }
+  .m sup sup { font-size: 0.78em; top: -0.35em; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac > .num {
+    padding: 0 3px 2px 3px;
+    border-bottom: 1.25px solid currentColor;
+    text-align: center;
+  }
+  .frac > .den {
+    padding: 2px 3px 0 3px;
+    text-align: center;
+  }
+  .radic {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .radic > .rad-sign {
+    font-size: 1.05em;
+    margin-right: 0.5px;
+  }
+  .radic > .rad-body {
+    border-top: 1.15px solid currentColor;
+    padding: 0 2px 0 1px;
+    line-height: 1.1;
+  }
+  .dot-var {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+  }
+  .dot-var::after {
+    content: "·";
+    position: absolute;
+    left: 50%;
+    top: -0.58em;
+    transform: translateX(-50%);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.15em;
+    line-height: 1;
+  }
+
   .desc { font-size: 14px; color: var(--muted); }
   .study-masked .leaf { cursor: pointer; }
   .study-masked .desc,
-  .study-masked .formula {
+  .study-masked .formula-box {
     filter: blur(6px);
     user-select: none;
     transition: filter 0.18s;
   }
-  .study-masked .leaf.revealed {
-    border-color: var(--ok);
-  }
+  .study-masked .leaf.revealed { border-color: var(--ok); }
   .study-masked .leaf.revealed .desc,
-  .study-masked .leaf.revealed .formula {
-    filter: none;
-  }
+  .study-masked .leaf.revealed .formula-box { filter: none; }
   .empty {
     padding: 18px;
     text-align: center;
@@ -341,7 +410,7 @@
   <div class="hero">
     <div class="hero-badge">油气储运期末速背 · 第1章—第7章第2节</div>
     <h1>《输油管道设计与管理》思维导图</h1>
-    <div class="hero-sub">杨筱蘅主编（中国石油大学出版社）｜严格不超纲，支持免登录微信直开</div>
+    <div class="hero-sub">杨筱蘅主编（中国石油大学出版社）｜规范数学公式排版，支持微信免登录直开</div>
   </div>
 
   <div class="sticky-nav">
@@ -371,37 +440,68 @@
 
 <script>
 const COLORS = ['#1d4ed8', '#0f766e', '#b45309', '#6d28d9', '#be123c', '#0369a1', '#15803d'];
+
+/* Helper constructors for clean, standard textbook mathematical notation */
+const F = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+const SQRT = (x) => `<span class="radic"><span class="rad-sign">√</span><span class="rad-body">${x}</span></span>`;
+const M = (expr) => `<span class="m">${expr}</span>`;
+const MI = (expr) => `<span class="m-in">${expr}</span>`;
+const EQ = (rows) => rows.map(([lbl, expr]) =>
+  `<div class="eq-row">${lbl ? `<span class="eq-label">${lbl}</span>` : ''}${M(expr)}</div>`
+).join('');
+const GAMMA_DOT = `<span class="dot-var">γ</span>`;
+
 const DATA = [
   {
-    id: 'all', tab: '全书总览', title: '全书 7 章考纲全景（第1章—第7章第2节）', meta: '先抓第2/3章计算，再打通第4/5/6章大问答，最后拿下第7.1—7.2章送分点',
+    id: 'all', tab: '全书总览', title: '全书 7 章考纲全景（第1章—第7章第2节）', meta: '先抓第2、3章计算，再打通第4、5、6章大问答，最后拿下第7.1—7.2章送分点',
     sections: [
       { title: '第1章 概况与勘察设计', sub: '填空/简答基础', items: [
-        { t: '组成与输油方式', hot: true, d: '输油站+线路；旁接油罐（水力解耦、损耗大）vs 从泵到泵密闭输油（省罐节能、强耦合）。' },
-        { t: '设计阶段与输量折算', hot: true, d: '可行性研究 → 初步设计 → 施工图设计；年输量按 350 天折算再乘不均衡系数。' }
+        { t: '组成与输油方式', hot: true, d: '输油站 + 管道线路；旁接油罐（水力解耦、损耗大）vs 从泵到泵密闭输油（省罐节能、强耦合）。' },
+        { t: '设计阶段与输量折算', hot: true, d: '可行性研究 → 初步设计 → 施工图设计；年输量按 350 天折算日输量，再乘输量不均衡系数。' }
       ]},
       { title: '第2章 等温管道工艺计算', sub: '计算/大问答核心', items: [
-        { t: '泵站串并联与工作点', hot: true, calc: true, f: 'H_站 = n(a - bQ^(2-m))', d: '串联扬程相加；同管路并联总流量【小于】2 倍单泵流量；工作点为泵—管特性交点。' },
-        { t: '列宾宗公式与翻越点', hot: true, calc: true, f: 'hf = β·Q^(2-m)·ν^m·L / d^(5-m)', d: '层流(1, 4.15)、光滑区(0.25, 0.0246)；若 H_AB > H_AC 则高点B为翻越点，计算长度取 L_1。' },
-        { t: '调流与泄漏/堵塞工况', hot: true, d: '变频最节能(N∝n³)、节流最耗能；泄漏“上压降上流升”，堵塞“上压升全流降”。' }
+        { t: '泵站串并联与工作点', hot: true, calc: true,
+          f: EQ([['串联特性：', '<i>H</i><sub>站</sub> = <i>n</i>(<i>a</i> − <i>bQ</i><sup>2−<i>m</i></sup>)']]),
+          d: '串联扬程相加；同管路并联总流量<strong>小于</strong> 2 倍单泵流量；工作点为泵特性曲线与管路特性曲线交点。' },
+        { t: '列宾宗公式与翻越点', hot: true, calc: true,
+          f: EQ([['列宾宗式：', `<i>h</i><sub>f</sub> = <i>β</i> ${F('<i>Q</i><sup>2−<i>m</i></sup><i>ν</i><sup><i>m</i></sup>', '<i>d</i><sup>5−<i>m</i></sup>')} <i>L</i>`]]),
+          d: `层流（${MI('<i>m</i> = 1, <i>β</i> = 4.15')}）、水力光滑区（${MI('<i>m</i> = 0.25, <i>β</i> = 0.0246')}）；若 ${MI('<i>H</i><sub>AB</sub> &gt; <i>H</i><sub>AC</sub>')} 则高点 B 为翻越点，计算长度取 ${MI('<i>L</i><sub>1</sub>')}。` },
+        { t: '调流与泄漏 / 堵塞工况', hot: true,
+          d: `变频调速最节能（${MI('<i>N</i> ∝ <i>n</i><sup>3</sup>')}）、阀门节流最耗能；泄漏为「上压降、上流升」，堵塞为「上压升、全流降」。` }
       ]},
-      { title: '第3章 热油及LPG工艺计算', sub: '计算/简答核心', items: [
-        { t: '苏霍夫温降与摩阻生热', hot: true, calc: true, f: 'T_x = (T_0+b) + [T_R-(T_0+b)]e^(-ax), b = gi/(ca)', d: '油温指数下降；摩阻生热项 b 减缓温降；未保温埋地管道以土壤热阻为主导。' },
-        { t: '热泵布站与LPG铁律', hot: true, d: '先布热站再配泵站、尽量合建；进站温 > 凝点+3~5℃；LPG 全线须单相纯液态(P > 饱和蒸气压+裕度)。' }
+      { title: '第3章 热油及 LPG 工艺计算', sub: '计算/简答核心', items: [
+        { t: '苏霍夫温降与摩阻生热', hot: true, calc: true,
+          f: EQ([
+            ['温降式：', '<i>T</i><sub><i>x</i></sub> = (<i>T</i><sub>0</sub> + <i>b</i>) + [<i>T</i><sub>R</sub> − (<i>T</i><sub>0</sub> + <i>b</i>)] e<sup>−<i>ax</i></sup>'],
+            ['参数：', `<i>a</i> = ${F('<i>K</i>π<i>D</i>', '<i>Gc</i>')}，<i>b</i> = ${F('<i>gi</i>', '<i>ca</i>')}`]
+          ]),
+          d: `油温沿程呈指数规律下降；摩阻生热项 ${MI('<i>b</i>')} 减缓温降；未保温埋地管道以土壤热阻为主导。` },
+        { t: '热泵布站与 LPG 铁律', hot: true,
+          d: `先布热站再配泵站、尽量热泵合建；最低进站油温高于凝点 3～5 ℃ 以上；LPG 全线须单相纯液态（${MI('<i>p</i> &gt; <i>p</i><sub>饱和</sub> + 裕度')}）。` }
       ]},
       { title: '第4章 易凝高粘原油输送', sub: '大问答高频', items: [
-        { t: '流变特征与非牛顿模型', hot: true, d: '析蜡点 > 反常点 > 凝点(条件性)；屈服值与触变性；幂律/宾汉/赫谢尔-巴克莱；广义Re\'、白金汉方程。' },
-        { t: 'PPD降凝剂 / DRA / 稠油', hot: true, d: 'PPD共晶+吸附(怕低温过泵剪切与不彻底重复加热)；DRA仅紊流泵后注；稠油O/W乳化外相为水。' }
+        { t: '流变特征与非牛顿模型', hot: true,
+          d: `析蜡点 &gt; 反常点 &gt; 凝点（条件性指标）；屈服值 ${MI('<i>τ</i><sub>y</sub>')} 与触变性；幂律 / 宾汉 / 赫谢尔—巴克莱模型；梅茨纳—里德广义雷诺数 ${MI('<i>Re</i>′')}、白金汉方程。` },
+        { t: '降凝剂（PPD）/ 减阻剂（DRA）/ 稠油', hot: true,
+          d: 'PPD 为共晶 + 吸附（忌析蜡温区过泵剪切与不彻底重复加热）；DRA 仅紊流有效、须泵后注入；稠油 O/W 乳化外相为水。' }
       ]},
       { title: '第5章 热油管道运行管理', sub: '大问答核心', items: [
-        { t: 'U形特性与低输量凝管', hot: true, d: '低流量区 dhf/dQ < 0 为不稳定区，引发“降量→温降→增粘→增阻”正反馈致凝管。' },
-        { t: '投产、结蜡与停输再启动', hot: true, calc: true, f: 'ΔP_min = 4τ_y·L / d', d: '热油顶水最安全防冷油头；蜡沉积主导机理=分子扩散；停输降温为非稳态三阶段。' }
+        { t: 'U 形特性与低输量凝管', hot: true,
+          d: `低流量区 ${MI(F('d<i>h</i><sub>f</sub>', 'd<i>Q</i>') + ' &lt; 0')} 为不稳定工作区，微小降量引发「温降→增粘→增阻→再降量」正反馈致凝管。` },
+        { t: '投产、结蜡与停输再启动', hot: true, calc: true,
+          f: EQ([['最小启动压差：', `Δ<i>P</i><sub>min</sub> = ${F('4<i>τ</i><sub>y</sub><i>L</i>', '<i>d</i>')}`]]),
+          d: '热油顶水最常用最安全，严防冷油头；蜡沉积主导机理为分子扩散；停输降温属非稳态三阶段。' }
       ]},
       { title: '第6章 顺序输送', sub: '计算/大问答核心', items: [
-        { t: '奥斯汀混油公式与减混', hot: true, calc: true, f: 'Re_j = 10000·e^(2.72√d)', d: '必须保 Re ≥ Re_j 平缓区(Re^-0.1)；跌入陡斜区(Re^-0.9)混油暴增；投隔离球、禁铺副管。' },
-        { t: '检测与切割处理', hot: true, d: '密度计/超声波检测；50%切割、尾段入纯罐核心入混油罐；就地掺混最经济，分馏回炼最彻底。' }
+        { t: '奥斯汀混油公式与减混', hot: true, calc: true,
+          f: EQ([['临界雷诺数：', '<i>Re</i><sub>j</sub> = 10000 e<sup>2.72 <i>d</i><sup>0.5</sup></sup>']]),
+          d: `必须保持 ${MI('<i>Re</i> ≥ <i>Re</i><sub>j</sub>')} 平缓区（${MI('<i>Re</i><sup>−0.1</sup>')}）；跌入陡斜区（${MI('<i>Re</i><sup>−0.9</sup>')}）混油暴增；投隔离球、禁铺副管。` },
+        { t: '检测与切割处理', hot: true,
+          d: '密度计 / 超声波检测；50% 切割、尾段入纯罐核心入混油罐；就地掺混最经济，分馏回炼最彻底。' }
       ]},
       { title: '第7章 输油站（7.1—7.2）', sub: '填空/大问答重点', items: [
-        { t: '平立面布置与三种越站', hot: true, d: '明火炉位于油区全年最小频率风向下风侧；罐区高于泵房防汽蚀；全越站、压力越站、热力越站。' }
+        { t: '平立面布置与三种越站', hot: true,
+          d: '明火加热炉位于油区全年最小频率风向下风侧；罐区高于泵房防汽蚀；全越站、压力越站、热力越站。' }
       ]}
     ]
   },
@@ -420,7 +520,9 @@ const DATA = [
       ]},
       { title: '1.3 设计阶段主要内容', sub: '三阶段与输量计算', items: [
         { t: '三阶段任务', hot: true, d: '可行性研究（论证技术可行性与经济合理性）→ 初步设计（方案、管径站数与概算）→ 施工图设计（指导施工安装）。' },
-        { t: '设计输量折算', hot: true, f: 'Q_设 = (G_年 / 350) × K_不均衡', d: '年输量通常按年工作 350 天折算日输量，再乘以输量不均衡系数。' }
+        { t: '设计输量折算', hot: true,
+          f: EQ([['计算输量：', `<i>Q</i><sub>设</sub> = ${F('<i>G</i><sub>年</sub>', '350')} × <i>K</i><sub>不均衡</sub>`]]),
+          d: '年输量通常按年工作 350 天折算平均日输量，再乘以输量不均衡系数。' }
       ]}
     ]
   },
@@ -428,50 +530,95 @@ const DATA = [
     id: 'c2', tab: '第2章', title: '第二章 等温输油管道的工艺计算', meta: '2.1 — 2.5 节 · 必考计算与大问答核心',
     sections: [
       { title: '2.1 输油泵站的工作特性', sub: '离心泵曲线与串并联', items: [
-        { t: '泵站串联特性', hot: true, calc: true, f: 'H_站 = n(a - bQ^(2-m))', d: '串联时流量相同，扬程相加，适合高扬程长输管道。' },
-        { t: '泵站并联特性（易错点！）', hot: true, d: '同扬程下流量翻倍；但在同一管路上运行时，流量增大引起管路摩阻上升，实际总流量【小于】单泵流量的 2 倍。' }
+        { t: '泵站串联特性', hot: true, calc: true,
+          f: EQ([
+            ['单泵：', '<i>H</i> = <i>a</i> − <i>bQ</i><sup>2−<i>m</i></sup>'],
+            ['<i>n</i> 台串联：', '<i>H</i><sub>站</sub> = <i>n</i>(<i>a</i> − <i>bQ</i><sup>2−<i>m</i></sup>)']
+          ]),
+          d: '串联时流量相同，扬程相加，适合高扬程长距离输油管道。' },
+        { t: '泵站并联特性（易错点！）', hot: true,
+          d: '相同扬程下流量翻倍；但在同一管路上运行时，流量增大引起管路摩阻上升，实际总流量<strong>小于</strong>单泵单独运行流量的 2 倍。' }
       ]},
       { title: '2.2 输油管道的压能损失', sub: '列宾宗公式与四流态区', items: [
-        { t: '列宾宗沿程摩阻公式', hot: true, calc: true, f: 'hf = β·Q^(2-m)·ν^m·L / d^(5-m)', d: '务必先统一 SI 单位：Q 用 m³/s、ν 用 m²/s、d 和 L 用 m。' },
-        { t: '四流态分区与系数', hot: true, calc: true, d: '层流(Re≤2000: m=1, β=4.15) → 水力光滑区(m=0.25, β=0.0246) → 混合摩擦区(m=0.123) → 粗糙区(m=0, 仅与相对粗糙度 e/d 有关)。' },
-        { t: '局部摩阻损失', calc: true, d: '长输管道一般按沿程摩阻损失的 1%～2% 估算，即综合水力坡降 i = 1.02·i_f。' }
+        { t: '列宾宗沿程摩阻公式', hot: true, calc: true,
+          f: EQ([
+            ['沿程摩阻：', `<i>h</i><sub>f</sub> = <i>β</i> ${F('<i>Q</i><sup>2−<i>m</i></sup><i>ν</i><sup><i>m</i></sup>', '<i>d</i><sup>5−<i>m</i></sup>')} <i>L</i>`],
+            ['水力坡降：', `<i>i</i><sub>f</sub> = <i>β</i> ${F('<i>Q</i><sup>2−<i>m</i></sup><i>ν</i><sup><i>m</i></sup>', '<i>d</i><sup>5−<i>m</i></sup>')}`]
+          ]),
+          d: `务必先统一国际单位（SI）：${MI('<i>Q</i>')} 用 ${MI('m<sup>3</sup>/s')}、${MI('<i>ν</i>')} 用 ${MI('m<sup>2</sup>/s')}、${MI('<i>d</i>')} 和 ${MI('<i>L</i>')} 用 ${MI('m')}。` },
+        { t: '四流态分区与系数', hot: true, calc: true,
+          d: `层流（${MI('<i>Re</i> ≤ 2000')}：${MI('<i>m</i> = 1, <i>β</i> = 4.15')}）→ 水力光滑区（${MI('2000 &lt; <i>Re</i> &lt; ' + F('10<i>d</i>', '<i>e</i>'))}：${MI('<i>m</i> = 0.25, <i>β</i> = 0.0246')}）→ 混合摩擦区（${MI('<i>m</i> = 0.123')}）→ 完全粗糙区（${MI('<i>m</i> = 0')}，仅与相对粗糙度 ${MI('<i>e</i>/<i>d</i>')} 有关）。` },
+        { t: '局部摩阻损失', calc: true,
+          d: `长输管道一般按沿程摩阻损失的 1%～2% 估算，即综合水力坡降 ${MI('<i>i</i> = 1.02 <i>i</i><sub>f</sub>')}。` }
       ]},
       { title: '2.3 等温输油管道工艺计算', sub: '翻越点、大落差与布站', items: [
-        { t: '翻越点判别与计算长度', hot: true, calc: true, f: '若 H_AB > H_AC ⇒ B 为翻越点，L_计 = L_1', d: '高点 B 后地形落差大于该段满流摩阻+余压，下游出现不满流；泵站总扬程必须按起点至翻越点核算，否则供能不足。' },
-        { t: '翻越点与大落差对策', hot: true, d: '消不满流：下游设背压阀或缩径；防大落差静压超压：设减压站、加厚管壁/提钢级、停输关高位截断阀。' },
-        { t: '图解法布站', hot: true, d: '在管道纵断面图上画水力坡降线确定站址，能直观校核全线不超压、不汽化、不漏判翻越点。' }
+        { t: '翻越点判别与计算长度', hot: true, calc: true,
+          f: EQ([
+            ['判别准则：', '<i>H</i><sub>AB</sub> &gt; <i>H</i><sub>AC</sub> ⇒ 高点 B 为翻越点，<i>L</i><sub>计</sub> = <i>L</i><sub>1</sub>'],
+            ['净总扬程：', '<i>H</i><sub>净</sub> = <i>iL</i><sub>计</sub> + (<i>Z</i><sub>终</sub> − <i>Z</i><sub>起</sub>) + <i>h</i><sub>z</sub> − <i>H</i><sub>0</sub>']
+          ]),
+          d: '高点 B 后地形落差大于该段满流摩阻与余压之和，下游出现不满流；泵站总扬程与泵站数必须按起点至翻越点核算，否则供能不足。' },
+        { t: '翻越点与大落差对策', hot: true,
+          d: '消除不满流：下游设背压阀（节流阀）或局部缩径；防大落差静压超压：设减压站、加厚管壁 / 提钢级、停输及时关闭高位截断阀。' },
+        { t: '图解法布站', hot: true,
+          d: '在管道纵断面图上直接绘制水力坡降线确定站址，可直观校核全线不超压、不汽化、不漏判翻越点。' }
       ]},
       { title: '2.4 技术经济比较', sub: '最优管径与站数比选', items: [
-        { t: '核心经济矛盾与方法', hot: true, d: '矛盾：大管径钢材投资高但省电 vs 小管径投资省但电耗高。静态法：年计算费用法、抵偿年限法；动态法：净现值(NPV)、内部收益率(IRR)。' }
+        { t: '核心经济矛盾与方法', hot: true,
+          d: '核心矛盾：大管径钢材基建投资高但省电 vs 小管径投资省但常年电耗高。静态评价：年计算费用法、抵偿年限法；动态评价：净现值（NPV）、内部收益率（IRR）。' }
       ]},
       { title: '2.5 运行工况分析与调节', sub: '工作点、调流与事故工况', items: [
-        { t: '泵—管联合工作点', hot: true, calc: true, f: 'N·H_s(Q) = (ΔZ + h_z - H_0) + S·Q^(2-m)', d: '联立方程求流量 Q；停运部分泵站（压力越站）时流量下降幅度小于停泵比例。' },
-        { t: '流量调节方式对比', hot: true, calc: true, d: '阀门节流（最耗能，ΔH_阀 白白耗散）、变频调速（最节能，Q∝n, H∝n², N∝n³）、变开泵台数、切叶轮、铺副管（顺序输送禁铺）。' },
-        { t: '泄漏 vs 堵塞口诀', hot: true, d: '泄漏：上压降、上流升、下压降流降（坡降线上陡下缓）；堵塞：上压升、下压降、全线流量同步降（堵点陡跌）。' }
+        { t: '泵—管联合工作点', hot: true, calc: true,
+          f: EQ([['平衡方程：', '<i>N</i>·<i>H</i><sub>s</sub>(<i>Q</i>) = (Δ<i>Z</i> + <i>h</i><sub>z</sub> − <i>H</i><sub>0</sub>) + <i>SQ</i><sup>2−<i>m</i></sup>']]),
+          d: '联立方程求解工作点流量与扬程；停运部分泵站（压力越站）时，全线输量下降幅度小于停泵比例。' },
+        { t: '流量调节方式对比', hot: true, calc: true,
+          f: EQ([['比例定律：', '<i>Q</i> ∝ <i>n</i>，<i>H</i> ∝ <i>n</i><sup>2</sup>，<i>N</i> ∝ <i>n</i><sup>3</sup>']]),
+          d: `阀门节流（最耗能，节流损失 ${MI('Δ<i>H</i><sub>阀</sub>')} 白白消耗）、变频调速（最节能）、变开泵台数、切削叶轮、铺设副管（顺序输送禁铺）。` },
+        { t: '泄漏 vs 堵塞口诀', hot: true,
+          d: '泄漏：上游压降、上游流升、下游压降流降（水力坡降线上陡下缓）；堵塞：上游压升、下游压降、全线流量同步降（堵点压头陡跌）。' }
       ]}
     ]
   },
   {
-    id: 'c3', tab: '第3章', title: '第三章 加热输送及LPG管道工艺计算', meta: '3.1 — 3.5 节 · 必考温降计算',
+    id: 'c3', tab: '第3章', title: '第三章 加热输送及 LPG 管道工艺计算', meta: '3.1 — 3.5 节 · 必考温降计算',
     sections: [
       { title: '3.1 热油管道的温降计算', sub: '苏霍夫公式与总传热系数', items: [
-        { t: '苏霍夫温降公式（基本式）', hot: true, calc: true, f: 'T_x = T_0 + (T_R - T_0)e^(-ax),  a = KπD/(Gc)', d: '稳态传热假设下油温沿程呈指数规律下降。' },
-        { t: '计入摩阻生热修正', hot: true, calc: true, f: 'T_x = (T_0+b) + [T_R-(T_0+b)]e^(-ax),  b = gi/(ca)', d: '流动摩阻机械能转化为热能，参数 b 减缓沿线油温下降（注意 a 必须用 m⁻¹ 单位）。' },
-        { t: '积分平均油温公式', calc: true, f: 'T_m = T_0 + (T_R - T_Z) / (aL)', d: '工程近似亦常用 T_m ≈ 1/3·T_R + 2/3·T_Z，用于查取代表油温下的物性。' },
-        { t: '总传热系数 K 与热阻', hot: true, d: '由管内放热、管壁、防腐保温层及土壤热阻组成；未保温埋地管道中【土壤热阻】占绝对主导。' }
+        { t: '苏霍夫温降公式（基本式）', hot: true, calc: true,
+          f: EQ([
+            ['沿线油温：', '<i>T</i><sub><i>x</i></sub> = <i>T</i><sub>0</sub> + (<i>T</i><sub>R</sub> − <i>T</i><sub>0</sub>) e<sup>−<i>ax</i></sup>'],
+            ['温降系数：', `<i>a</i> = ${F('<i>K</i>π<i>D</i>', '<i>Gc</i>')}`]
+          ]),
+          d: '基于稳态传热假设，埋地热油管道沿线油温随距离呈指数规律下降。' },
+        { t: '计入摩阻生热修正', hot: true, calc: true,
+          f: EQ([
+            ['修正温降：', '<i>T</i><sub><i>x</i></sub> = (<i>T</i><sub>0</sub> + <i>b</i>) + [<i>T</i><sub>R</sub> − (<i>T</i><sub>0</sub> + <i>b</i>)] e<sup>−<i>ax</i></sup>'],
+            ['生热参数：', `<i>b</i> = ${F('<i>gi</i>', '<i>ca</i>')}`]
+          ]),
+          d: `流动摩阻机械能转化为热能，参数 ${MI('<i>b</i>')} 减缓沿线温降（注意公式中 ${MI('<i>a</i>')} 必须使用 ${MI('m<sup>−1</sup>')} 单位）。` },
+        { t: '积分平均油温公式', calc: true,
+          f: EQ([['积分平均：', `<i>T</i><sub>m</sub> = <i>T</i><sub>0</sub> + ${F('<i>T</i><sub>R</sub> − <i>T</i><sub>Z</sub>', '<i>aL</i>')}`]]),
+          d: `工程近似亦常用 ${MI('<i>T</i><sub>m</sub> ≈ ' + F('1', '3') + '<i>T</i><sub>R</sub> + ' + F('2', '3') + '<i>T</i><sub>Z</sub>')}，用于查取代表油温下的物性参数。` },
+        { t: '总传热系数 K 与热阻', hot: true,
+          d: `总热阻由管内放热、管壁、防腐保温层及土壤热阻构成；未保温埋地管道中<strong>土壤热阻</strong>占绝对主导。` }
       ]},
       { title: '3.2 热油管道的摩阻计算', sub: '水力热力强耦合', items: [
-        { t: '耦合机理与计算法', hot: true, d: '温降→粘度剧增→摩阻增大；反之流量和摩阻生热反作用于温降。常用分段计算法（精度高）与平均油温当量粘度法。' }
+        { t: '耦合机理与计算法', hot: true,
+          d: '温降→粘度指数级剧增→摩阻增大；反之流量和摩阻生热反作用于温降。常用分段计算法（精度高）与平均油温当量粘度法。' }
       ]},
       { title: '3.3 确定和布置加热站、泵站', sub: '温限与最大站距', items: [
-        { t: '进出站温度边界', hot: true, d: '最高出站温度受防腐层耐温和防汽化限制；最低进站温度须高于凝点 3～5℃ 以上。' },
-        { t: '最大允许加热站间距', hot: true, calc: true, f: 'L_max = (1/a)·ln[(T_R - T_0) / (T_Zmin - T_0)]', d: '全线最少加热站数向上取整；工程宜先布热站再配泵站、尽量热泵合建。' }
+        { t: '进出站温度边界', hot: true,
+          d: '最高出站温度受防腐层耐温和防汽化限制；最低进站温度须高于原油凝点 3～5 ℃ 以上。' },
+        { t: '最大允许加热站间距', hot: true, calc: true,
+          f: EQ([['最大站距：', `<i>L</i><sub>max</sub> = ${F('1', '<i>a</i>')} ln ${F('<i>T</i><sub>R</sub> − <i>T</i><sub>0</sub>', '<i>T</i><sub>Z,min</sub> − <i>T</i><sub>0</sub>')}`]]),
+          d: '全线最少加热站数向上取整；工程宜先布加热站、再配泵站、尽量实现热泵合建。' }
       ]},
       { title: '3.4 热油管道优化设计特点', sub: '以热代电综合寻优', items: [
-        { t: '多变量与能耗权衡', hot: true, d: '提高油温增燃料费但降粘省电耗，需统筹基建投资、电费、燃料费并满足低输量与停输安全边界。' }
+        { t: '多变量与能耗权衡', hot: true,
+          d: '提高油温虽增加燃料费但降粘省电耗，需统筹基建投资、电费、燃料费并满足低输量与停输安全边界。' }
       ]},
       { title: '3.5 液化石油气（LPG）管道', sub: '单相液态与热力学特性', items: [
-        { t: '单相纯液态压力红线', hot: true, d: 'LPG 饱和蒸气压高、粘度低、压缩性大、气相密度大于空气；全线各点（尤高点与泵入口）压力必须高于饱和蒸气压+安全裕度防汽化两相流。' }
+        { t: '单相纯液态压力红线', hot: true,
+          d: 'LPG 饱和蒸气压高、粘度低、压缩性大、气相密度大于空气；全线各点（尤其地形高点与泵入口）压力必须高于饱和蒸气压加安全裕度，严防汽化两相流。' }
       ]}
     ]
   },
@@ -479,42 +626,62 @@ const DATA = [
     id: 'c4', tab: '第4章', title: '第四章 易凝高粘原油输送工艺', meta: '4.1 — 4.5 节 · 流变与降凝大问答重点',
     sections: [
       { title: '4.1 易凝高粘原油流动特性', sub: '三温度、屈服值与触变性', items: [
-        { t: '三大特征温度', hot: true, d: '析蜡点（开始析蜡）> 反常点（粘度剧增、转非牛顿流体）> 凝点（受冷速与测试条件影响的条件性指标）。' },
-        { t: '屈服值与触变性', hot: true, d: '屈服值 τ_y 决定停输再启动压差；触变性指恒温受剪切变稀（利于运行）、静置结构恢复变稠（恶化再启动）。' },
-        { t: '热历史与剪切历史', hot: true, d: '低温流变性强烈依赖最高加热温度、冷却速率及低温段过泵剪切经历。' }
+        { t: '三大特征温度', hot: true,
+          d: '析蜡点（开始析蜡）&gt; 反常点（粘度剧增、转非牛顿流体）&gt; 凝点（受冷速与测试条件影响的条件性指标）。' },
+        { t: '屈服值与触变性', hot: true,
+          d: `屈服值 ${MI('<i>τ</i><sub>y</sub>')} 决定停输再启动压差；触变性指恒温受剪切变稀（利于运行）、静置结构恢复变稠（恶化再启动）。` },
+        { t: '热历史与剪切历史', hot: true,
+          d: '低温流变性强烈依赖最高加热温度、冷却速率及低温段过泵剪切经历。' }
       ]},
       { title: '4.2 非牛顿流体管流与摩阻', sub: '本构模型与广义雷诺数', items: [
-        { t: '三大典型流变方程', hot: true, f: 'τ = τ_y + K·γ̇^n', d: 'τ_y=0 为幂律（n<1假塑性，n>1胀塑性）；n=1 为宾汉流体；全式为赫谢尔-巴克莱流体。' },
-        { t: '摩阻计算经典方法', hot: true, d: '幂律流体用梅茨纳—里德广义雷诺数 Re\'；宾汉流体圆管层流（带中心刚性流核）用白金汉方程。' }
+        { t: '三大典型流变方程', hot: true,
+          f: EQ([
+            ['赫谢尔—巴克莱：', `<i>τ</i> = <i>τ</i><sub>y</sub> + <i>K</i>${GAMMA_DOT}<sup><i>n</i></sup>`],
+            ['特例：', `<i>τ</i><sub>y</sub> = 0 ⇒ 幂律（<i>τ</i> = <i>K</i>${GAMMA_DOT}<sup><i>n</i></sup>）；<i>n</i> = 1 ⇒ 宾汉（<i>τ</i> = <i>τ</i><sub>y</sub> + <i>μ</i><sub>p</sub>${GAMMA_DOT}）`]
+          ]),
+          d: `幂律流体中 ${MI('<i>n</i> &lt; 1')} 为假塑性流体（易凝含蜡原油典型特征），${MI('<i>n</i> &gt; 1')} 为胀塑性流体。` },
+        { t: '摩阻计算经典方法', hot: true,
+          d: `幂律流体采用梅茨纳—里德广义雷诺数 ${MI('<i>Re</i>′')}；宾汉流体圆管层流（带中心刚性流核）采用白金汉（Buckingham）方程。` }
       ]},
       { title: '4.3 降凝剂（PPD）改性输送', sub: '大问答超高频考点', items: [
-        { t: '共晶 + 吸附双重机理', hot: true, d: '非极性长链烷基与蜡共晶、极性基团表面吸附形成空间位阻，改变蜡晶形态并抑制三维网状结构。' },
-        { t: '五大工艺影响因素', hot: true, d: '①最佳加剂温（确保彻底溶蜡）；②适宜冷速；③析蜡温区过泵剪切恶化（应高于析蜡点过泵/先炉后泵）；④低温不彻底重复加热劣化；⑤静置时效。' }
+        { t: '共晶 + 吸附双重机理', hot: true,
+          d: '非极性长链烷基与蜡共晶、极性基团表面吸附形成空间位阻，改变蜡晶形态并抑制三维网状结构。' },
+        { t: '五大工艺影响因素', hot: true,
+          d: '① 最佳加剂温（确保彻底溶蜡）；② 适宜冷速；③ 析蜡温区过泵剪切恶化（应高于析蜡点过泵 / 先炉后泵）；④ 低温不彻底重复加热劣化；⑤ 静置时效。' }
       ]},
       { title: '4.4 含蜡原油其他工艺', sub: '热处理与减阻剂 DRA', items: [
-        { t: '热处理与减阻剂 DRA', hot: true, d: '热处理靠天然胶质共晶改性；减阻剂(DRA)是 ppm 级高分子抑制紊流猝发，【仅紊流有效】且过泵剪切永久降解，必须在【泵后】注入。' }
+        { t: '热处理与减阻剂（DRA）', hot: true,
+          d: '热处理靠天然胶质共晶改性；减阻剂（DRA）为 ppm 级超高分子量聚合物，抑制紊流猝发，<strong>仅在紊流有效</strong>且过泵剪切永久降解，必须在<strong>泵后</strong>注入。' }
       ]},
       { title: '4.5 稠油降粘减阻工艺', sub: '五大工艺路线', items: [
-        { t: 'O/W乳化与其余路线', hot: true, d: '加热、掺稀油、水包油(O/W)乳化降粘（外相水、内相稠油，管壁水润滑降粘>90%）、核心水环流、热裂化改质降粘。' }
+        { t: 'O/W 乳化与其余路线', hot: true,
+          d: '加热降粘、掺稀油、水包油（O/W）乳化降粘（外相为水、内相为稠油，管壁水润滑降粘 &gt; 90%）、核心水环流、热裂化改质降粘。' }
       ]}
     ]
   },
   {
     id: 'c5', tab: '第5章', title: '第五章 热油管道的运行管理', meta: '5.1 — 5.4 节 · 运行安全与瞬态风险',
     sections: [
-      { title: '5.1 热油管道的运行特性', sub: '驼峰/极小值与低输量', items: [
-        { t: 'U形压降—流量曲线', hot: true, d: '低流量停留久→温降剧烈→增粘效应超过降速效应，摩阻随流量减小反而升高，出现极小值点。' },
-        { t: '不稳定区与低输量对策', hot: true, d: 'dhf/dQ < 0 为不稳定区，微扰动触发恶性正反馈致凝管。对策：提油温启热站、变频/切泵、加降凝剂、大排量间歇输送或正反输。' }
+      { title: '5.1 热油管道的运行特性', sub: '驼峰 / 极小值与低输量', items: [
+        { t: 'U 形压降—流量曲线', hot: true,
+          d: '低流量停留久→温降剧烈→增粘效应超过降速效应，摩阻随流量减小反而升高，出现极小值点。' },
+        { t: '不稳定区与低输量对策', hot: true,
+          d: `${MI(F('d<i>h</i><sub>f</sub>', 'd<i>Q</i>') + ' &lt; 0')} 为不稳定工作区，微扰动触发恶性正反馈致凝管。对策：提油温启热站、变频 / 切泵、加降凝剂、大排量间歇输送或正反输。` }
       ]},
       { title: '5.2 热油管道的投产', sub: '预热与冷油头风险', items: [
-        { t: '水预热—热油顶水', hot: true, d: '四种方式：冷管直接投油、热油顶水（我国最常用最安全）、热油预热、热风预热；核心是提前建立土壤温度场防前沿“冷油头”初凝。' }
+        { t: '水预热—热油顶水', hot: true,
+          d: '四种方式：冷管直接投油、热油顶水（我国最常用最安全）、热油预热、热风预热；核心是提前建立土壤温度场，严防前沿「冷油头」初凝。' }
       ]},
       { title: '5.3 蜡沉积及清管', sub: '机理、危害与周期', items: [
-        { t: '分子扩散与清管周期', hot: true, d: '四大机理：分子扩散（主导，由温度/浓度梯度驱动）、剪切弥散、布朗扩散、重力沉降。清管周期以“清管费+附加电耗之和最小”且防卡球确定。' }
+        { t: '分子扩散与清管周期', hot: true,
+          d: '四大机理：分子扩散（主导，由径向温度 / 浓度梯度驱动）、剪切弥散、布朗扩散、重力沉降。清管周期以「清管费 + 附加电耗之和最小」且防卡球确定。' }
       ]},
       { title: '5.4 停输再启动', sub: '非稳态降温与安全启输', items: [
-        { t: '非稳态降温三阶段', hot: true, d: '不可套用稳态苏霍夫式！经纯液自然对流 → 近壁析蜡潜热胶凝环 → 整管纯导热三阶段。' },
-        { t: '最大停输时间与启动压差', hot: true, calc: true, f: 'ΔP_min = 4τ_y·L / d', d: '安全停输时间受初始热场、管径保温、屈服值增长及泵最大压力影响；解堵措施：分级憋压裂解、正反输缩L、提温热洗、轻油顶替置换。' }
+        { t: '非稳态降温三阶段', hot: true,
+          d: '不可套用稳态苏霍夫式！经「纯液自然对流 → 近壁析蜡潜热胶凝环 → 整管纯导热」三阶段。' },
+        { t: '最大停输时间与启动压差', hot: true, calc: true,
+          f: EQ([['最小启动压差：', `Δ<i>P</i><sub>min</sub> = ${F('4<i>τ</i><sub>y</sub><i>L</i>', '<i>d</i>')}`]]),
+          d: '安全停输时间受初始热场、管径保温、屈服值增长及泵最大压力影响；解堵措施：分级憋压裂解、正反输缩短启动段长度、提温热洗、轻油顶替置换。' }
       ]}
     ]
   },
@@ -522,18 +689,30 @@ const DATA = [
     id: 'c6', tab: '第6章', title: '第六章 顺序输送', meta: '6.1 — 6.4 节 · 必考混油计算',
     sections: [
       { title: '6.1 顺序输送工艺特点', sub: '次序与循环周期', items: [
-        { t: '次序编排与最优批量', hot: true, d: '物性相近相邻、对称循环（汽→煤→柴→煤→汽）；循环周期需权衡混油损失与油库储罐投资费用。' }
+        { t: '次序编排与最优批量', hot: true,
+          d: '物性相近相邻、对称循环（汽 → 煤 → 柴 → 煤 → 汽）；循环周期需权衡混油损失与油库储罐投资费用。' }
       ]},
       { title: '6.2 顺序输送管道的混油', sub: '机理、奥斯汀公式与减混', items: [
-        { t: '沿程混油机理', hot: true, d: '轴向流速分布不均（对流楔入）与径向紊流扩散共同作用；高 Re 下强径向脉动反抑制轴向混油拉长。' },
-        { t: '奥斯汀—柏尔弗莱公式', hot: true, calc: true, f: 'Re_j=10000·e^(2.72√d)｜平缓区(Re≥Re_j): 11.75√(dL)·Re^-0.1｜陡斜区: 18384√(dL)·Re^-0.9·e^(2.18√d)', d: 'd、L、C 均用 m！V_mix = (πd²/4)·C。运行必须保 Re ≥ Re_j 避免落入陡斜区混油暴增。' },
-        { t: '五大减混工程措施', hot: true, d: '维持高 Re、投放机械隔离球、严禁铺设副管并减少站内死盲管、合理增大单批输量、避免在陡坡段计划外停输。' }
+        { t: '沿程混油机理', hot: true,
+          d: `轴向流速分布不均（对流楔入）与径向紊流扩散共同作用；高 ${MI('<i>Re</i>')} 下强径向脉动反抑制轴向混油拉长。` },
+        { t: '奥斯汀—柏尔弗莱公式', hot: true, calc: true,
+          f: EQ([
+            ['临界雷诺数：', '<i>Re</i><sub>j</sub> = 10000 e<sup>2.72 <i>d</i><sup>0.5</sup></sup>'],
+            ['平缓区（<i>Re</i> ≥ <i>Re</i><sub>j</sub>）：', '<i>C</i> = 11.75 <i>d</i><sup>0.5</sup> <i>L</i><sup>0.5</sup> <i>Re</i><sup>−0.1</sup>'],
+            ['陡斜区（<i>Re</i> &lt; <i>Re</i><sub>j</sub>）：', '<i>C</i> = 18384 <i>d</i><sup>0.5</sup> <i>L</i><sup>0.5</sup> <i>Re</i><sup>−0.9</sup> e<sup>2.18 <i>d</i><sup>0.5</sup></sup>'],
+            ['混油总体积：', `<i>V</i><sub>mix</sub> = ${F('π<i>d</i><sup>2</sup>', '4')} <i>C</i>`]
+          ]),
+          d: `式中 ${MI('<i>d</i>、<i>L</i>、<i>C</i>')} 均取国际单位 ${MI('m')}！运行必须尽量保持 ${MI('<i>Re</i> ≥ <i>Re</i><sub>j</sub>')}，避免跌入陡斜区导致混油量暴增。` },
+        { t: '五大减混工程措施', hot: true,
+          d: `维持高 ${MI('<i>Re</i>')}、投放机械隔离球、严禁铺设副管并减少站内死盲管、合理增大单批输量、避免在陡坡段计划外停输。` }
       ]},
       { title: '6.3 混油界面检测与处理', sub: '仪表、切割与掺混', items: [
-        { t: '检测仪表与切割处理', hot: true, d: '常用振动管密度计、超声波声速仪；性质相近按 50% 直切纯罐，汽柴差异大将尾段入纯罐、核心入混油罐；就地掺混最经济，分馏回炼最彻底。' }
+        { t: '检测仪表与切割处理', hot: true,
+          d: '常用振动管密度计、超声波声速仪；性质相近按 50% 浓度点直切纯罐，汽柴差异大将合格尾段入纯罐、核心段入混油罐；就地掺混最经济，分馏回炼最彻底。' }
       ]},
       { title: '6.4 运行控制与优化简介', sub: '批次跟踪与调度', items: [
-        { t: '水力批次跟踪与优化', d: '实时水力模型预报混油到达时刻指导下载切罐；统筹批次计划、分输与分时电价节能泵机调度。' }
+        { t: '水力批次跟踪与优化',
+          d: '实时水力模型预报混油到达时刻指导下载切罐；统筹批次计划、分输与分时电价节能泵机调度。' }
       ]}
     ]
   },
@@ -541,17 +720,26 @@ const DATA = [
     id: 'c7', tab: '第7章(7.1-7.2)', title: '第七章 输油站（限 7.1—7.2 节）', meta: '严格不超纲（不含 7.3—7.5 节）',
     sections: [
       { title: '7.1 输油站的平立面布置', sub: '分区、风向与防汽蚀', items: [
-        { t: '四大分区与风向铁律', hot: true, d: '生产工艺区、储罐区、辅助生产区、行政办公区；明火加热炉区及办公区宜位于罐区/泵房全年最小频率风向的【下风侧】，严守防火间距。' },
-        { t: '立面（竖向）布置要点', hot: true, d: '利用地形使储罐区标高略高于泵房以增大泵【吸入压头】（防汽蚀）；保证场地雨水顺排与土石方平衡；设环形消防车道。' }
+        { t: '四大分区与风向铁律', hot: true,
+          d: '生产工艺区、储罐区、辅助生产区、行政办公区；明火加热炉区及办公区宜位于罐区 / 泵房全年最小频率风向的<strong>下风侧</strong>，严守防火间距。' },
+        { t: '立面（竖向）布置要点', hot: true,
+          d: '利用地形使储罐区标高略高于泵房以增大泵<strong>吸入压头</strong>（防汽蚀）；保证场地雨水顺排与土石方平衡；设环形消防车道。' }
       ]},
       { title: '7.2 输油站的工艺流程', sub: '三类站与三种越站', items: [
-        { t: '首/中/末站基本流程', hot: true, d: '首站（接油/计量/缓冲罐/给油泵/主泵/加热炉/外输）；中间热泵站（密闭补压补热+泄压罐）；末站（接油/计量/储罐/分输切混油）。' },
-        { t: '三种越站方式辨析', hot: true, d: '①全越站：既不进泵也不进炉（抢修/通球/停运）；②压力越站：停泵越泵（须校核上站防超压、下站防抽空）；③热力越站：停炉越炉（夏高温或加剂省燃料）。' },
-        { t: '辅助与安全保护流程', hot: true, d: '正反输流程、站内倒罐循环流程、清管器收发球流程、进出站紧急截断阀与超压泄压罐流程。' }
+        { t: '首 / 中 / 末站基本流程', hot: true,
+          d: '首站（接油 / 计量 / 缓冲罐 / 给油泵 / 主泵 / 加热炉 / 外输）；中间热泵站（密闭补压补热 + 泄压罐）；末站（接油 / 计量 / 储罐 / 分输切混油）。' },
+        { t: '三种越站方式辨析', hot: true,
+          d: '① 全越站：既不进泵也不进炉（抢修 / 通球 / 停运）；② 压力越站：停泵越泵（须校核上站防超压、下站防抽空）；③ 热力越站：停炉越炉（夏高温或加剂省燃料）。' },
+        { t: '辅助与安全保护流程', hot: true,
+          d: '正反输流程、站内倒罐循环流程、清管器收发球流程、进出站紧急截断阀与超压泄压罐流程。' }
       ]}
     ]
   }
 ];
+
+function stripTags(html) {
+  return (html || '').replace(/<[^>]+>/g, '').toLowerCase();
+}
 
 let active = 'all', filterMode = 'all', studyMode = false, query = '';
 const collapsed = new Set();
@@ -579,7 +767,7 @@ function matchItem(it) {
   if (filterMode === 'hot' && !(it.hot || it.calc)) return false;
   if (filterMode === 'calc' && !it.calc) return false;
   if (query) {
-    const hay = (it.t + ' ' + (it.f || '') + ' ' + it.d).toLowerCase();
+    const hay = stripTags(it.t) + ' ' + stripTags(it.f) + ' ' + stripTags(it.d);
     if (!hay.includes(query)) return false;
   }
   return true;
@@ -631,7 +819,7 @@ function renderContent() {
         let tags = '';
         if (it.calc) tags += '<span class="tag tag-calc">计算</span>';
         if (it.hot) tags += '<span class="tag tag-hot">必考</span>';
-        const fHtml = it.f ? `<code class="formula">${it.f}</code>` : '';
+        const fHtml = it.f ? `<div class="formula-box">${it.f}</div>` : '';
         lf.innerHTML = `<div class="leaf-top">${tags}<span class="leaf-title">${it.t}</span></div>${fHtml}<div class="desc">${it.d}</div>`;
         lf.onclick = () => { if (studyMode) lf.classList.toggle('revealed'); };
         leaves.appendChild(lf);
